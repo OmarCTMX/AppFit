@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="AppFit">
+  <meta name="theme-color" content="#F2F2F7">
+
+  <title>AppFit</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <header class="app-header">
+    <h1>AppFit</h1>
+    <span class="badge" id="header-badge">Hoy</span>
+  </header>
+
+  <main class="app-content">
+
+    <!-- PANTALLA 1: HOY -->
+    <section id="view-hoy" class="view active">
+      <div class="card">
+        <div class="date-nav">
+          <button type="button" id="btn-dia-anterior" class="icon-btn" aria-label="Día anterior">◀</button>
+          <span id="fecha-actual-label" class="date-label">Hoy</span>
+          <button type="button" id="btn-dia-siguiente" class="icon-btn" aria-label="Día siguiente">▶</button>
+        </div>
+
+        <p class="subtitle centered" id="hoy-objetivo-texto">Ve a Perfil para calcular tus calorías y macros.</p>
+
+        <!-- Aviso de estado -->
+        <div id="estado-calorias" class="status-banner">
+          Calcula tus metas en Perfil para ver tu avance.
+        </div>
+
+        <!-- Barras de progreso -->
+        <div class="progress-list">
+          <div class="progress-item">
+            <div class="progress-header">
+              <span>🔥 Calorías</span>
+              <strong id="texto-cal">0 / 0 kcal</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="barra-cal"></div>
+            </div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-header">
+              <span>🥩 Proteína</span>
+              <strong id="texto-prot">0 / 0 g</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill prot" id="barra-prot"></div>
+            </div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-header">
+              <span>🍚 Carbohidratos</span>
+              <strong id="texto-carb">0 / 0 g</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill carb" id="barra-carb"></div>
+            </div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-header">
+              <span>🥑 Grasas</span>
+              <strong id="texto-grasa">0 / 0 g</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill grasa" id="barra-grasa"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista de comidas del día -->
+      <div class="card">
+        <h2>Comidas registradas</h2>
+        <div id="lista-comidas-hoy" class="food-log-list">
+          <p class="empty-state">Aún no registras comidas este día.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: REGISTRAR -->
+    <section id="view-registrar" class="view">
+      <div class="card">
+        <h2>Agregar del catálogo</h2>
+        <p class="subtitle">Busca un alimento, tócalo y elige tus porciones.</p>
+
+        <div class="form-group">
+          <input type="text" id="buscador-alimento" placeholder="🔍 Buscar (pollo, arroz, huevo, yogurt)...">
+        </div>
+
+        <div id="lista-catalogo" class="catalog-list"></div>
+
+        <div id="caja-seleccion" class="selection-box hidden">
+          <div class="selection-title" id="alimento-seleccionado-nombre"></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="input-porciones">Porciones</label>
+              <input type="number" id="input-porciones" value="1" min="0.25" step="0.25">
+            </div>
+            <div class="form-group">
+              <label>Total a sumar</label>
+              <div id="preview-macros" class="preview-box">0 kcal</div>
+            </div>
+          </div>
+          <button type="button" id="btn-agregar-catalogo" class="btn-primary">Agregar al día</button>
+        </div>
+
+        <p id="registrar-feedback" class="feedback"></p>
+      </div>
+
+      <div class="card">
+        <h2>Entrada manual</h2>
+        <p class="subtitle">Registra cualquier comida que no esté en el catálogo.</p>
+
+        <form id="manual-form">
+          <div class="form-group">
+            <label for="manual-nombre">Nombre del alimento</label>
+            <input type="text" id="manual-nombre" placeholder="Ej. Tacos de asada" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="manual-cal">Calorías (kcal)</label>
+              <input type="number" id="manual-cal" min="0" placeholder="350" required>
+            </div>
+            <div class="form-group">
+              <label for="manual-prot">Proteína (g)</label>
+              <input type="number" id="manual-prot" min="0" step="0.1" placeholder="25" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="manual-carb">Carbs (g)</label>
+              <input type="number" id="manual-carb" min="0" step="0.1" placeholder="30" required>
+            </div>
+            <div class="form-group">
+              <label for="manual-grasa">Grasas (g)</label>
+              <input type="number" id="manual-grasa" min="0" step="0.1" placeholder="12" required>
+            </div>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="manual-guardar-catalogo">
+            <span>Guardar también en mi catálogo</span>
+          </label>
+
+          <button type="submit" class="btn-secondary">Agregar manual</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: IDEAS -->
+    <section id="view-ideas" class="view">
+      <div class="card">
+        <h2>Recomendaciones para ti</h2>
+        <p class="subtitle">Basadas en lo que te falta para cerrar tu día.</p>
+
+        <div id="ideas-resumen" class="status-banner">
+          Calcula tus metas en Perfil para ver recomendaciones.
+        </div>
+
+        <p id="ideas-feedback" class="feedback"></p>
+        <div id="lista-ideas" class="ideas-list"></div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 4: PERFIL -->
+    <section id="view-perfil" class="view">
+      <div class="card">
+        <h2>Calculadora de macros</h2>
+        <p class="subtitle">Tus datos se guardan automáticamente en este teléfono.</p>
+
+        <form id="perfil-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="input-peso">Peso (kg)</label>
+              <input type="number" id="input-peso" step="0.1" placeholder="Ej. 75" required>
+            </div>
+            <div class="form-group">
+              <label for="input-estatura">Estatura (cm)</label>
+              <input type="number" id="input-estatura" placeholder="Ej. 175" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="input-edad">Edad</label>
+              <input type="number" id="input-edad" placeholder="Ej. 28" required>
+            </div>
+            <div class="form-group">
+              <label for="input-sexo">Sexo</label>
+              <select id="input-sexo">
+                <option value="hombre">Hombre</option>
+                <option value="mujer">Mujer</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="input-actividad">Nivel de actividad física</label>
+            <select id="input-actividad">
+              <option value="1.2">Sedentario (poco o nada de ejercicio)</option>
+              <option value="1.375">Ligero (1-3 días de gym por semana)</option>
+              <option value="1.55" selected>Moderado (3-5 días de gym por semana)</option>
+              <option value="1.725">Intenso (6-7 días de entrenamiento fuerte)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="input-objetivo">Objetivo actual</label>
+            <select id="input-objetivo">
+              <option value="deficit">Déficit calórico (bajar grasa)</option>
+              <option value="mantenimiento" selected>Mantenimiento</option>
+              <option value="volumen">Volumen (ganar músculo)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-primary">Calcular y guardar metas</button>
+          <p id="perfil-feedback" class="feedback"></p>
+        </form>
+      </div>
+
+      <!-- Ajuste manual opcional -->
+      <div class="card">
+        <h2>Ajuste manual (opcional)</h2>
+        <p class="subtitle">Si ya conoces tus macros exactos, escríbelos directo aquí.</p>
+
+        <form id="manual-metas-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="meta-manual-cal">Calorías (kcal)</label>
+              <input type="number" id="meta-manual-cal" min="800" placeholder="2500" required>
+            </div>
+            <div class="form-group">
+              <label for="meta-manual-prot">Proteína (g)</label>
+              <input type="number" id="meta-manual-prot" min="0" placeholder="180" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="meta-manual-carb">Carbs (g)</label>
+              <input type="number" id="meta-manual-carb" min="0" placeholder="280" required>
+            </div>
+            <div class="form-group">
+              <label for="meta-manual-grasa">Grasas (g)</label>
+              <input type="number" id="meta-manual-grasa" min="0" placeholder="70" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-secondary">Usar estas metas</button>
+          <p id="metas-manual-feedback" class="feedback"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Menú inferior -->
+  <nav class="tab-bar">
+    <button class="tab-btn active" data-view="view-hoy" data-titulo="Hoy">📊<span>Hoy</span></button>
+    <button class="tab-btn" data-view="view-registrar" data-titulo="Registrar">➕<span>Registrar</span></button>
+    <button class="tab-btn" data-view="view-ideas" data-titulo="Ideas">💡<span>Ideas</span></button>
+    <button class="tab-btn" data-view="view-perfil" data-titulo="Perfil">👤<span>Perfil</span></button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
