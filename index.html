@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#F2F2F7">
 
   <title>AppFit</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
@@ -32,12 +32,10 @@
 
         <p class="subtitle centered" id="hoy-objetivo-texto">Ve a Perfil para calcular tus calorías y macros.</p>
 
-        <!-- Aviso de estado -->
         <div id="estado-calorias" class="status-banner">
           Calcula tus metas en Perfil para ver tu avance.
         </div>
 
-        <!-- Barras de progreso -->
         <div class="progress-list">
           <div class="progress-item">
             <div class="progress-header">
@@ -81,7 +79,6 @@
         </div>
       </div>
 
-      <!-- Lista de comidas del día -->
       <div class="card">
         <h2>Comidas registradas</h2>
         <div id="lista-comidas-hoy" class="food-log-list">
@@ -93,36 +90,57 @@
     <!-- PANTALLA 2: REGISTRAR -->
     <section id="view-registrar" class="view">
       <div class="card">
-        <h2>Agregar del catálogo</h2>
-        <p class="subtitle">Busca un alimento, tócalo y elige tus porciones.</p>
+        <h2>Agregar alimento</h2>
+        <p class="subtitle">Busca en tu catálogo por nombre o escribe un código de barras para buscarlo en internet.</p>
 
         <div class="form-group">
-          <input type="text" id="buscador-alimento" placeholder="🔍 Buscar (pollo, arroz, huevo, yogurt)...">
+          <input type="text" id="buscador-alimento" placeholder="🔍 Buscar (pollo, claras, Lala 100, código)...">
         </div>
 
         <div id="lista-catalogo" class="catalog-list"></div>
 
+        <!-- Pregunta si buscar en la web o agregar manual -->
+        <div id="acciones-busqueda" class="search-prompt hidden"></div>
+
+        <!-- Resultados traídos de internet -->
+        <div id="panel-web" class="web-panel hidden">
+          <div class="web-panel-header">
+            <strong id="web-panel-titulo">Resultados en internet</strong>
+            <button type="button" id="btn-cerrar-web" class="btn-link">Cerrar</button>
+          </div>
+          <p id="web-status" class="web-status"></p>
+          <div id="lista-web" class="web-list"></div>
+        </div>
+
+        <!-- Selector de cantidad y unidad -->
         <div id="caja-seleccion" class="selection-box hidden">
           <div class="selection-title" id="alimento-seleccionado-nombre"></div>
+
           <div class="form-row">
             <div class="form-group">
-              <label for="input-porciones">Porciones</label>
-              <input type="number" id="input-porciones" value="1" min="0.25" step="0.25">
+              <label for="input-cantidad">Cantidad</label>
+              <input type="number" id="input-cantidad" value="100" min="0" step="any">
             </div>
             <div class="form-group">
-              <label>Total a sumar</label>
-              <div id="preview-macros" class="preview-box">0 kcal</div>
+              <label for="input-unidad">Unidad</label>
+              <select id="input-unidad"></select>
             </div>
           </div>
+
+          <div class="form-group">
+            <label>Total a sumar</label>
+            <div id="preview-macros" class="preview-box">0 kcal</div>
+          </div>
+
           <button type="button" id="btn-agregar-catalogo" class="btn-primary">Agregar al día</button>
         </div>
 
         <p id="registrar-feedback" class="feedback"></p>
       </div>
 
-      <div class="card">
+      <div class="card" id="card-manual">
         <h2>Entrada manual</h2>
-        <p class="subtitle">Registra cualquier comida que no esté en el catálogo.</p>
+        <p class="subtitle">Registra cualquier comida escribiendo sus datos directo.</p>
 
         <form id="manual-form">
           <div class="form-group">
@@ -233,7 +251,6 @@
         </form>
       </div>
 
-      <!-- Ajuste manual opcional -->
       <div class="card">
         <h2>Ajuste manual (opcional)</h2>
         <p class="subtitle">Si ya conoces tus macros exactos, escríbelos directo aquí.</p>
@@ -269,7 +286,6 @@
 
   </main>
 
-  <!-- Menú inferior -->
   <nav class="tab-bar">
     <button class="tab-btn active" data-view="view-hoy" data-titulo="Hoy">📊<span>Hoy</span></button>
     <button class="tab-btn" data-view="view-registrar" data-titulo="Registrar">➕<span>Registrar</span></button>
@@ -277,6 +293,6 @@
     <button class="tab-btn" data-view="view-perfil" data-titulo="Perfil">👤<span>Perfil</span></button>
   </nav>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
